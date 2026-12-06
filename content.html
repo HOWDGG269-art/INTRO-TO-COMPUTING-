@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How a sari-sari store connects Google Forms, Sheets, and Drive into one order-to-report workflow.">
+  <title>3-Tool Workflow | Campus Corner Google Playbook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER + STICKY NAVIGATION ===== -->
+  <header class="site-header">
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Campus Corner Playbook</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="content.html" aria-current="page">3-Tool Workflow</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== INTRO + WORKFLOW DIAGRAM ===== -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">The 3-tool workflow: Forms, Sheets, Drive</h1>
+        <p class="lead">Every order passes through the same three stops. Nothing is retyped, so mistakes drop and the owner gets time back.</p>
+        <figure>
+          <img src="images/workflow.svg" width="720" height="200"
+               alt="Flow diagram: a Google Form sends each order to a Google Sheet, which saves reports and receipts to a Google Drive folder">
+          <figcaption>How one order travels through the store's system.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== STEP 1: GOOGLE FORMS ===== -->
+    <section class="section" id="forms" aria-labelledby="forms-title">
+      <div class="wrap step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="forms-title">Google Forms: capture the order</h2>
+          <p>A Google Form replaces the text-message order. Students open one short link, choose an item, and submit. Each response is time-stamped automatically.</p>
+          <div class="table-scroll">
+            <table>
+              <caption>Questions in the pre-order form</caption>
+              <thead>
+                <tr><th scope="col">Question</th><th scope="col">Type</th><th scope="col">Why it matters</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Item ordered</td><td>Dropdown</td><td>One item per response keeps the Sheet clean and easy to total.</td></tr>
+                <tr><td>Quantity</td><td>Short answer (number)</td><td>Gives an exact count for restocking.</td></tr>
+                <tr><td>Pickup time</td><td>Dropdown</td><td>Lets the store prepare orders between classes.</td></tr>
+                <tr><td>Name</td><td>Short answer</td><td>Identifies the buyer. Nothing more is collected.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 2: GOOGLE SHEETS ===== -->
+    <section class="section section-alt" id="sheets" aria-labelledby="sheets-title">
+      <div class="wrap step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="sheets-title">Google Sheets: track and total</h2>
+          <p>In the form's Responses tab, choose Link to Sheets. Each new order then appears as a new row. The sheet assumes columns A to E: Timestamp, Name, Item, Quantity, Pickup time.</p>
+          <p>Three formulas do most of the work:</p>
+<pre><code>=SUMIF(Responses!C:C, "Instant noodles", Responses!D:D)
+  (total packs of noodles ordered)
+
+=IF(B2&lt;=5, "Restock now", "OK")
+  (low-stock flag; B2 is stock on hand in the Inventory tab)
+
+=QUERY(Responses!A:E, "select C, sum(D) group by C order by sum(D) desc", 1)
+  (best-sellers list, highest first)</code></pre>
+          <div class="note">
+            <p>Add conditional formatting so "Restock now" turns red. The owner can see at a glance what to buy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 3: GOOGLE DRIVE ===== -->
+    <section class="section" id="drive" aria-labelledby="drive-title">
+      <div class="wrap step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="drive-title">Google Drive: organize and share</h2>
+          <p>Drive holds the form, the sheet, and everything around them. One folder structure means any helper can find a file in seconds.</p>
+<pre><code>Campus Corner Store/
+├── 01 Price List and Menu
+├── 02 Order Form and Sheet
+├── 03 Receipts and Supplier Invoices
+├── 04 Weekly Reports
+└── 05 Photos for Business Profile</code></pre>
+          <p>Share the main folder with Editor access for staff and Viewer access for anyone who only needs to read. Version history lets the owner restore an earlier copy if someone deletes a row by mistake.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PUTTING IT TOGETHER ===== -->
+    <section class="section section-alt" aria-labelledby="together-title">
+      <div class="wrap">
+        <h2 id="together-title">One order, start to finish</h2>
+        <ol>
+          <li>A student submits the form at 9:40 pm for a pickup the next morning.</li>
+          <li>The Sheet adds a row, and the best-sellers and stock totals update.</li>
+          <li>The owner reads the day's list, packs the orders, and restocks flagged items.</li>
+          <li>On Sunday the owner saves a weekly report in the Drive folder.</li>
+        </ol>
+        <p>Next: <a href="resources.html">best practices and local discovery</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Campus Corner Sari-Sari Store: Google Playbook</strong></p>
+      <p>Course code and title: IS111 Introduction to computing<br>School name: Davao Del Norte State College<br>Prepared by: Jhonrey Ebol, Tobey Toyogon, Marco Gualberto<br>Section: BSIS 1-E</p>
+      <p>Sample business for educational purposes. Google Forms, Sheets, Drive, and Business Profile are products of Google LLC.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
